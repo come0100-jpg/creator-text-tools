@@ -1023,3 +1023,38 @@ main#main { padding: 1.1rem 0 2.4rem; }
   .card { box-shadow: none; }
   .tool-panel[hidden] { display: block !important; }
 }
+
+/* ---------- Footer: store column ---------- */
+
+.footer-inner { grid-template-columns: 1.05fr 1.2fr 0.85fr; }
+.footer-note { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--line); }
+.footer-downloads .footer-note-inline {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footer-downloads ul { gap: 0.4rem; }
+.footer-downloads li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.footer-downloads a { font-weight: 600; }
+.price-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.footer-downloads .store-link {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+.footer-downloads .store-link:hover { text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .footer-note { grid-column: auto; border-top: 1px solid var(--line); }
+}
