@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Text Tools — Word Counter, SEO Preview, Case Converter &amp; Slug Builder</title>
+  <meta name="description" content="Four free browser-based writing tools for bloggers and YouTube creators: word, character and reading-time counter, YouTube &amp; Google search preview, case converter and text cleaner, and a URL slug &amp; hashtag builder. No sign-up, nothing uploaded.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://come0100-jpg.github.io/creator-text-tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Creator Text Tools">
+  <meta property="og:title" content="Creator Text Tools — Free writing utilities for bloggers and creators">
+  <meta property="og:description" content="Count words and reading time, preview a YouTube title and a Google snippet, clean and re-case text, and build SEO slugs and hashtags — instantly, in your browser.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/creator-text-tools/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ECT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Creator Text Tools",
+    "url": "https://come0100-jpg.github.io/creator-text-tools/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free text tools for bloggers and YouTube creators: word, character and reading-time counter, YouTube and Google search preview, case converter and text cleaner, URL slug and hashtag builder.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tools</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Creator Text Tools home">
+        <span class="brand-mark" aria-hidden="true">CT</span>
+        <span class="brand-text">
+          <span class="brand-name">Creator Text Tools</span>
+          <span class="brand-tag">by Everyday Smart Living</span>
+        </span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-label" id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero container" id="top">
+    <p class="eyebrow">Free · No sign-up · Runs entirely in your browser</p>
+    <h1>Four quiet tools for the writing part of publishing.</h1>
+    <p class="lede">Measure a draft, trim a title until it survives the search results, clean up pasted text, and turn a headline into a URL slug and a hashtag set. Your text never leaves this page.</p>
+  </section>
+
+  <nav class="tool-tabs container" aria-label="Tools">
+    <div class="tablist" role="tablist" aria-label="Choose a tool">
+      <button class="tab" id="tab-counter" role="tab" aria-selected="true" aria-controls="panel-counter" type="button">
+        <span class="tab-icon" aria-hidden="true">📝</span>
+        <span class="tab-label">Word &amp; Reading Time</span>
+      </button>
+      <button class="tab" id="tab-preview" role="tab" aria-selected="false" aria-controls="panel-preview" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">🔍</span>
+        <span class="tab-label">SEO Preview</span>
+      </button>
+      <button class="tab" id="tab-formatter" role="tab" aria-selected="false" aria-controls="panel-formatter" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">🔤</span>
+        <span class="tab-label">Case &amp; Cleanup</span>
+      </button>
+      <button class="tab" id="tab-slug" role="tab" aria-selected="false" aria-controls="panel-slug" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">#️⃣</span>
+        <span class="tab-label">Slug &amp; Hashtags</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+
+    <!-- ============================================================ -->
+    <!-- 1. Word, Character & Reading Time Counter                    -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-counter" role="tabpanel" aria-labelledby="tab-counter" tabindex="0">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 01</p>
+          <h2>Word, Character &amp; Reading Time Counter</h2>
+          <p class="panel-desc">Paste a draft and see how long it takes to read at 200 words a minute — and to say out loud at 130. Character counts and the words you lean on most update as you type.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Writing guides on the blog <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card inputs" id="form-counter" novalidate>
+          <div class="card-head">
+            <h3 class="card-title">Your text</h3>
+            <button class="btn btn-ghost btn-sm" id="ct-clear" type="button">Clear</button>
+          </div>
+
+          <label class="sr-only" for="ct-text">Text to analyse</label>
+          <textarea class="text-area text-area-lg" id="ct-text" rows="14" spellcheck="false" placeholder="Paste a blog post, a video script, or a paragraph you are working on…">Every free tool has to earn its place. This counter does one job well: it tells you what a draft actually costs a reader.
+
+Paste a blog post, a newsletter, or a video script and the numbers update as you type. Writers usually find that the first paragraph is twice as long as they thought, and that the reading time they promised in the opening line was optimistic.
+
+Short sentences help. So do short paragraphs, and a clear promise in the first two lines.</textarea>
+          <p class="field-hint">Nothing is uploaded or saved — close the tab and the text is gone.</p>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="ct-copy-stats" type="button" data-copy-target="ct-stats-text">Copy the stats</button>
+            <span class="copy-note" id="ct-stats-note" role="status" aria-live="polite"></span>
+          </div>
+          <pre class="stats-dump" id="ct-stats-text" hidden></pre>
+        </form>
+
+        <div class="card results" aria-live="polite">
+          <p class="result-label">Reading time</p>
+          <p class="result-main"><span id="ct-reading">0 sec</span> <span class="result-sub" id="ct-reading-sub">at 200 words per minute</span></p>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">Words</span>
+              <strong id="ct-words">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Characters</span>
+              <strong id="ct-chars">0</strong>
+              <span class="stat-sub" id="ct-chars-sub">0 without spaces</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Sentences</span>
+              <strong id="ct-sentences">0</strong>
+              <span class="stat-sub" id="ct-sentences-sub">0 words per sentence</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Paragraphs</span>
+              <strong id="ct-paragraphs">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Speaking time</span>
+              <strong id="ct-speaking">0 sec</strong>
+              <span class="stat-sub">at 130 words per minute</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Longest paragraph</span>
+              <strong id="ct-longest">0</strong>
+              <span class="stat-sub">words</span>
+            </div>
+          </div>
+
+          <h4 class="sub-title">Most-used words</h4>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <caption class="sr-only">The five most frequent words and their share of the text</caption>
+              <thead>
+                <tr><th scope="col">Word</th><th scope="col" class="num">Count</th><th scope="col" class="num">Density</th></tr>
+              </thead>
+              <tbody id="ct-topwords">
+                <tr><td colspan="3" class="empty-cell">Start typing to see the words you use most.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print">Common English stop words (the, and, of…) are left out of the density list, so the table shows the words that carry meaning. Hyphenated and apostrophe words count as one word.</p>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>How the numbers are counted</summary>
+        <div class="notes-body">
+          <p><strong>Words</strong> are runs of letters and numbers; “don’t” and “long-form” count once. <strong>Characters</strong> include spaces and line breaks; the second figure leaves out all whitespace.</p>
+          <p><strong>Reading time</strong> = words ÷ 200 per minute, the usual planning figure for adult silent reading. <strong>Speaking time</strong> = words ÷ 130 per minute, a comfortable pace for a video voice-over or a talk.</p>
+          <p><strong>Density</strong> = the word’s count ÷ total words × 100. Search engines do not publish a target density; use the list to spot accidental repetition, not to hit a number.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. YouTube & Google SEO Previewer                            -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 02</p>
+          <h2>YouTube &amp; Google SEO Previewer</h2>
+          <p class="panel-desc">Write a title and description, then look at what a viewer actually sees: where YouTube cuts the title on a phone and on a desktop, and how the page would read in Google search.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          More publishing guides <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card inputs" id="form-preview" novalidate>
+          <h3 class="card-title">YouTube</h3>
+
+          <label class="field" for="yp-title">
+            <span class="field-label">Video title <span class="field-aux" id="yp-title-count">0 / 100</span></span>
+            <span class="input-wrap">
+              <input id="yp-title" type="text" value="How to Build a Perfect Home Office Desk Setup in 10 Minutes (2027 Guide)" autocomplete="off" spellcheck="false">
+            </span>
+          </label>
+
+          <label class="field" for="yp-channel">
+            <span class="field-label">Channel name</span>
+            <span class="input-wrap">
+              <input id="yp-channel" type="text" value="Everyday Smart Living" autocomplete="off">
+            </span>
+          </label>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span class="field-label">Title length</span>
+              <span class="meter-status" id="yp-title-status">0 / 100</span>
+            </div>
+            <div class="meter" role="presentation"><span class="meter-bar" id="yp-title-bar"></span></div>
+            <p class="field-hint" id="yp-limit-hint">YouTube allows 100 characters. Around 60 is what most viewers read before the title is cut.</p>
+          </div>
+
+          <h3 class="card-title card-title-spaced">Google search result</h3>
+
+          <label class="field" for="gp-title">
+            <span class="field-label">Page title <span class="field-aux" id="gp-title-count">0 / 60</span></span>
+            <span class="input-wrap">
+              <input id="gp-title" type="text" value="Word Counter: Free Writing Tool for Bloggers and YouTubers" autocomplete="off" spellcheck="false">
+            </span>
+          </label>
+
+          <label class="field" for="gp-desc">
+            <span class="field-label">Meta description <span class="field-aux" id="gp-desc-count">0 / 160</span></span>
+            <textarea class="text-area" id="gp-desc" rows="4" spellcheck="false">Count words, characters and reading time, preview your title in search, and clean up pasted text — free, in the browser, with nothing uploaded.</textarea>
+          </label>
+
+          <label class="field" for="gp-site">
+            <span class="field-label">Site name and breadcrumb</span>
+            <span class="input-wrap">
+              <input id="gp-site" type="text" value="Creator Text Tools › tools › word counter" autocomplete="off" spellcheck="false">
+            </span>
+          </label>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="pv-copy" type="button" data-copy-target="pv-copy-text">Copy title &amp; description</button>
+            <span class="copy-note" id="pv-copy-note" role="status" aria-live="polite"></span>
+          </div>
+          <pre class="stats-dump" id="pv-copy-text" hidden></pre>
+        </form>
+
+        <div class="card results" aria-live="polite">
+          <p class="result-label">What a viewer sees</p>
+
+          <div class="preview-split">
+            <div class="device-frame">
+              <p class="device-label">Mobile <span class="device-note" id="yp-mobile-note">40 characters</span></p>
+              <div class="yt-card">
+                <div class="yt-thumb" aria-hidden="true"><span>ES</span></div>
+                <div class="yt-meta">
+                  <p class="yt-title" id="yp-mobile-title">Video title</p>
+                  <p class="yt-sub" id="yp-mobile-sub">Everyday Smart Living · 1.2K views · 2 days ago</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-frame">
+              <p class="device-label">Desktop <span class="device-note" id="yp-desktop-note">70 characters</span></p>
+              <div class="yt-card">
+                <div class="yt-thumb" aria-hidden="true"><span>ES</span></div>
+                <div class="yt-meta">
+                  <p class="yt-title" id="yp-desktop-title">Video title</p>
+                  <p class="yt-sub" id="yp-desktop-sub">Everyday Smart Living · 1.2K views · 2 days ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="fine-print">Truncation is approximate: YouTube cuts by line width, so a word with wide letters may disappear earlier, and the phone layout has room for two lines.</p>
+
+          <h4 class="sub-title">Google snippet</h4>
+          <div class="google-card">
+            <p class="google-breadcrumb" id="gp-preview-site">Creator Text Tools › tools › word counter</p>
+            <p class="google-title" id="gp-preview-title">Page title</p>
+            <p class="google-desc" id="gp-preview-desc">Meta description</p>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span class="field-label">Title length</span>
+              <span class="meter-status" id="gp-title-status">0 / 60</span>
+            </div>
+            <div class="meter" role="presentation"><span class="meter-bar" id="gp-title-bar"></span></div>
+            <div class="meter-head meter-head-spaced">
+              <span class="field-label">Description length</span>
+              <span class="meter-status" id="gp-desc-status">0 / 160</span>
+            </div>
+            <div class="meter" role="presentation"><span class="meter-bar" id="gp-desc-bar"></span></div>
+          </div>
+          <div class="verdict" id="gp-verdict">Both lengths are good — nothing important will be cut.</div>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>Why these character counts</summary>
+        <div class="notes-body">
+          <p><strong>Titles</strong> are cut to roughly 60 characters in Google’s desktop results and fewer on a phone, so front-load the words a reader searches for. Google sometimes rewrites a title entirely; a clear one is less likely to be replaced.</p>
+          <p><strong>Meta descriptions</strong> are cut at about 160 characters on desktop. Google does not use them for ranking, but they are what makes a result worth clicking, and the same text is usually what a share card shows.</p>
+          <p><strong>YouTube</strong> allows 100 characters. On a phone the title gets two lines (about 40 visible characters in a feed row), on desktop about 70 — the search page shows more, but assume the worst case.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. Case Converter & Text Cleaner                             -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-formatter" role="tabpanel" aria-labelledby="tab-formatter" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 03</p>
+          <h2>Case Converter &amp; Text Cleaner</h2>
+          <p class="panel-desc">Fix the case of a headline, join the hard line breaks that came with a PDF, drop the duplicate lines from a list, and tidy the double spaces — one click each.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Formatting guides <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card inputs" id="form-formatter" novalidate>
+          <div class="card-head">
+            <h3 class="card-title">Text to change</h3>
+            <button class="btn btn-ghost btn-sm" id="fc-clear" type="button">Clear</button>
+          </div>
+          <label class="sr-only" for="fc-input">Text to change</label>
+          <textarea class="text-area text-area-lg" id="fc-input" rows="12" spellcheck="false" placeholder="Paste text here…">the quiet case for slower publishing
+
+Most creators publish more than they can defend.   The fix is not a better calendar…
+The fix is not a better calendar…
+A shorter, stranger draft is easier to finish, and easier to remember.</textarea>
+
+          <div class="sub-title-row">
+            <h4 class="sub-title">Case</h4>
+          </div>
+          <div class="btn-row btn-row-wrap">
+            <button class="btn btn-chip" id="fc-upper" type="button">UPPERCASE</button>
+            <button class="btn btn-chip" id="fc-lower" type="button">lowercase</button>
+            <button class="btn btn-chip" id="fc-title" type="button">Title Case</button>
+            <button class="btn btn-chip" id="fc-sentence" type="button">Sentence case</button>
+          </div>
+
+          <div class="sub-title-row">
+            <h4 class="sub-title">Cleanup</h4>
+          </div>
+          <div class="btn-row btn-row-wrap">
+            <button class="btn btn-chip" id="fc-unwrap" type="button">Remove line breaks</button>
+            <button class="btn btn-chip" id="fc-dedupe" type="button">Remove duplicate lines</button>
+            <button class="btn btn-chip" id="fc-spaces" type="button">Tidy extra spaces</button>
+            <button class="btn btn-chip" id="fc-empty" type="button">Remove empty lines</button>
+          </div>
+          <p class="field-hint">Every action reads the original text on the left, so you can try one after another from the same draft.</p>
+        </form>
+
+        <div class="card results">
+          <div class="card-head">
+            <h3 class="card-title">Result</h3>
+            <button class="btn btn-primary btn-sm" id="fc-copy" type="button" data-copy-target="fc-output">Copy result</button>
+          </div>
+          <label class="sr-only" for="fc-output">Converted text</label>
+          <textarea class="text-area text-area-lg" id="fc-output" rows="12" spellcheck="false" readonly></textarea>
+          <div class="result-foot">
+            <span class="copy-note" id="fc-copy-note" role="status" aria-live="polite"></span>
+            <span class="char-count" id="fc-count">0 words · 0 characters</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="fc-apply" type="button">Use result as the new text</button>
+          </div>
+          <p class="fine-print">Title Case capitalises each word except short joining words (a, of, the, and…), which are capitalised only at the start or end. Sentence case lowercases everything and capitalises the first letter of each sentence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. URL Slug & Hashtag Builder                                -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-slug" role="tabpanel" aria-labelledby="tab-slug" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 04</p>
+          <h2>URL Slug &amp; Hashtag Builder</h2>
+          <p class="panel-desc">Turn a working headline into a short, readable slug of lowercase words and hyphens, and turn a keyword list into a clean set of hashtags — or the other way round.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          SEO notes on the blog <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card inputs" id="form-slug" novalidate>
+          <h3 class="card-title">URL slug</h3>
+
+          <label class="field" for="slug-title">
+            <span class="field-label">Headline <span class="field-aux" id="slug-title-count">0 characters</span></span>
+            <span class="input-wrap">
+              <input id="slug-title" type="text" value="10 Best Free Writing Tools for Bloggers in 2027" autocomplete="off" spellcheck="false">
+            </span>
+          </label>
+
+          <div class="option-row">
+            <label class="checkbox" for="slug-stopwords">
+              <input id="slug-stopwords" type="checkbox" checked>
+              <span>Drop short words (a, of, the, for…)</span>
+            </label>
+            <label class="checkbox" for="slug-lower">
+              <input id="slug-lower" type="checkbox" checked>
+              <span>Lowercase</span>
+            </label>
+          </div>
+
+          <label class="field" for="slug-max">
+            <span class="field-label">Maximum length</span>
+            <span class="input-wrap">
+              <input id="slug-max" type="number" min="10" max="120" step="1" value="60" inputmode="numeric">
+              <span class="unit">characters</span>
+            </span>
+          </label>
+
+          <div class="output-block">
+            <div class="meter-head">
+              <span class="field-label">Your slug</span>
+              <span class="meter-status" id="slug-length">0 characters</span>
+            </div>
+            <div class="input-wrap input-wrap-mono">
+              <input id="slug-out" type="text" readonly aria-label="Generated URL slug">
+              <button class="copy-btn" id="slug-copy" type="button" data-copy-target="slug-out" aria-label="Copy slug">Copy</button>
+            </div>
+            <p class="field-hint" id="slug-hint">Aim for three to six meaningful words; hyphens, never underscores or spaces.</p>
+          </div>
+        </form>
+
+        <div class="card results">
+          <h3 class="card-title">Hashtags</h3>
+
+          <div class="segmented" role="group" aria-label="Conversion direction">
+            <button class="segment" id="ht-mode-tags" type="button" aria-pressed="true">Keywords → #hashtags</button>
+            <button class="segment" id="ht-mode-words" type="button" aria-pressed="false">#hashtags → Keywords</button>
+          </div>
+
+          <label class="field" for="ht-input">
+            <span class="field-label" id="ht-input-label">Keywords, separated by commas</span>
+            <textarea class="text-area" id="ht-input" rows="4" spellcheck="false">content marketing, blog tips, seo, freelancing, home office</textarea>
+          </label>
+
+          <div class="meter-head">
+            <span class="field-label">Result</span>
+            <span class="meter-status" id="ht-count">0 items</span>
+          </div>
+          <textarea class="text-area text-area-mono" id="ht-out" rows="4" readonly aria-label="Converted hashtags or keywords" spellcheck="false"></textarea>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="ht-copy" type="button" data-copy-target="ht-out">Copy result</button>
+            <button class="btn btn-ghost" id="ht-clear" type="button">Clear</button>
+            <span class="copy-note" id="ht-copy-note" role="status" aria-live="polite"></span>
+          </div>
+
+          <p class="fine-print">Spaces and punctuation inside a keyword are removed so the tag stays a single word (“home office” → “#homeoffice”). Duplicates are dropped, and the first spelling wins. Slugs keep letters and numbers only: accented letters lose their accents, and Korean or other non-Latin text becomes hyphens, so write the headline in English first.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand">Creator Text Tools</p>
+        <p class="footer-text">Free writing utilities from the <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">Nothing you paste here is uploaded, stored, or sent anywhere — every tool runs in this browser tab. Character limits and truncation points are close approximations of what YouTube and Google show today.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy">Made for bloggers, writers and video creators.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
