@@ -470,15 +470,23 @@
     var wordIdx = 0;
     var totalWords = 0;
     tokens.forEach(function (t) { if (t && !/^\s+$/.test(t)) totalWords++; });
+    var afterBreak = true;
 
     return tokens.map(function (token) {
-      if (!token || /^\s+$/.test(token)) return token;
+      if (!token) return token;
+      if (/^\s+$/.test(token)) {
+        if (token.indexOf('\n') !== -1) afterBreak = true;
+        return token;
+      }
       var isFirst = wordIdx === 0;
       var isLast = wordIdx === totalWords - 1;
       wordIdx++;
       var lower = token.toLowerCase();
       var bare = lower.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
-      if (!isFirst && !isLast && smallSet[bare] === true) return lower;
+      var startingSentence = afterBreak;
+      afterBreak = /[.!?\u2026:;]$/.test(token);
+      var capitalize = isFirst || isLast || startingSentence || smallSet[bare] !== true;
+      if (!capitalize) return lower;
       return lower.replace(/[a-z0-9\u00c0-\u024f]/, function (ch) { return ch.toUpperCase(); });
     }).join('');
   }
@@ -525,7 +533,7 @@
     count.textContent = fmtInt(getWords(text).length) + ' words · ' + fmtInt(text.length) + ' characters';
   }
 
-  function runFormat(fn, label) {
+  function runFormat(fn, message) {
     var input = $('fc-input');
     var out = $('fc-output');
     if (!input || !out) return;
@@ -538,19 +546,19 @@
     }
     out.value = fn(source);
     updateFormatterCount();
-    flashNote($('fc-copy-note'), label + ' applied.');
+    flashNote($('fc-copy-note'), message);
   }
 
   (function initFormatter() {
     var map = {
-      'fc-upper': [function (t) { return t.toUpperCase(); }, 'UPPERCASE'],
-      'fc-lower': [function (t) { return t.toLowerCase(); }, 'lowercase'],
-      'fc-title': [toTitleCase, 'Title Case'],
-      'fc-sentence': [toSentenceCase, 'Sentence case'],
-      'fc-unwrap': [removeLineBreaks, 'Line breaks removed'],
-      'fc-dedupe': [removeDuplicateLines, 'Duplicate lines removed'],
-      'fc-spaces': [tidySpaces, 'Extra spaces tidied'],
-      'fc-empty': [removeEmptyLines, 'Empty lines removed']
+      'fc-upper': [function (t) { return t.toUpperCase(); }, 'Converted to UPPERCASE.'],
+      'fc-lower': [function (t) { return t.toLowerCase(); }, 'Converted to lowercase.'],
+      'fc-title': [toTitleCase, 'Converted to Title Case.'],
+      'fc-sentence': [toSentenceCase, 'Converted to sentence case.'],
+      'fc-unwrap': [removeLineBreaks, 'Line breaks removed.'],
+      'fc-dedupe': [removeDuplicateLines, 'Duplicate lines removed.'],
+      'fc-spaces': [tidySpaces, 'Extra spaces tidied.'],
+      'fc-empty': [removeEmptyLines, 'Empty lines removed.']
     };
 
     Object.keys(map).forEach(function (id) {
@@ -693,7 +701,17 @@
     var out = $('ht-out');
     if (!input || !out) return;
     var raw = (input.value || '').replace(/[\u2018\u2019]/g, "'");
-    var parts = raw.split(/[,\n;]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+    var parts = [];
+    raw.split(/[,\n;]+/).forEach(function (chunk) {
+      var piece = chunk.trim();
+      if (!piece) return;
+      // A pasted run of hashtags ("#a #b #c") is split on its spaces.
+      if (/#\S+\s+#/.test(piece)) {
+        piece.split(/\s+/).forEach(function (w) { if (w) parts.push(w); });
+      } else {
+        parts.push(piece);
+      }
+    });
 
     var seen = {};
     var result = [];
