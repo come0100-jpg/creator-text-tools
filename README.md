@@ -2,7 +2,7 @@
 
 Four free, instant writing tools for bloggers, writers and YouTube creators — from the
 [Everyday Smart Living Blog](https://everydaysmartliving-tips.blogspot.com). No sign-up,
-no tracking scripts, and nothing you paste ever leaves the browser tab.
+page views counted with Google Analytics 4, and nothing you paste ever leaves the browser tab.
 
 **Live site:** https://come0100-jpg.github.io/creator-text-tools/
 

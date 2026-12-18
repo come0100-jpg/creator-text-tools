@@ -1,6 +1,6 @@
 /* ==========================================================================
    Creator Text Tools — app.js
-   Every tool runs locally in the browser: no network calls, no uploads, no
+   Every tool runs locally in the browser: no uploads, no
    storage of the text you paste. Only the light/dark theme is remembered.
    ========================================================================== */
 (function () {
